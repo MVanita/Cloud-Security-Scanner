@@ -1,0 +1,238 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_SCL_2",
+                "bc_check_id": null,
+                "check_name": "Ensure Scaleway inbound default policy is restrictive",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        18,
+                        "resource \"scaleway_instance_security_group\" \"mixed\" {\n"
+                    ],
+                    [
+                        19,
+                        "  name                    = \"mixed-lab\"\n"
+                    ],
+                    [
+                        20,
+                        "  inbound_default_policy  = \"drop\"\n"
+                    ],
+                    [
+                        21,
+                        "  outbound_default_policy = \"accept\"\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "  inbound_rule {\n"
+                    ],
+                    [
+                        24,
+                        "    action   = \"accept\"\n"
+                    ],
+                    [
+                        25,
+                        "    protocol = \"TCP\"\n"
+                    ],
+                    [
+                        26,
+                        "    port     = 22\n"
+                    ],
+                    [
+                        27,
+                        "    ip_range = \"0.0.0.0/0\"\n"
+                    ],
+                    [
+                        28,
+                        "  }\n"
+                    ],
+                    [
+                        29,
+                        "\n"
+                    ],
+                    [
+                        30,
+                        "  inbound_rule {\n"
+                    ],
+                    [
+                        31,
+                        "    action   = \"accept\"\n"
+                    ],
+                    [
+                        32,
+                        "    protocol = \"TCP\"\n"
+                    ],
+                    [
+                        33,
+                        "    port     = 443\n"
+                    ],
+                    [
+                        34,
+                        "  }\n"
+                    ],
+                    [
+                        35,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/vanita/cloud-security-scanner/terraform/mixed/main.tf",
+                "repo_file_path": "/terraform/mixed/main.tf",
+                "file_line_range": [
+                    18,
+                    35
+                ],
+                "resource": "scaleway_instance_security_group.mixed",
+                "evaluations": null,
+                "check_class": "ScalewayPermissiveInboundPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/vanita/cloud-security-scanner/terraform/mixed/main.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_SCL_1",
+                "bc_check_id": null,
+                "check_name": "Ensure Scaleway SSH is not exposed to the Internet",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        18,
+                        "resource \"scaleway_instance_security_group\" \"mixed\" {\n"
+                    ],
+                    [
+                        19,
+                        "  name                    = \"mixed-lab\"\n"
+                    ],
+                    [
+                        20,
+                        "  inbound_default_policy  = \"drop\"\n"
+                    ],
+                    [
+                        21,
+                        "  outbound_default_policy = \"accept\"\n"
+                    ],
+                    [
+                        22,
+                        "\n"
+                    ],
+                    [
+                        23,
+                        "  inbound_rule {\n"
+                    ],
+                    [
+                        24,
+                        "    action   = \"accept\"\n"
+                    ],
+                    [
+                        25,
+                        "    protocol = \"TCP\"\n"
+                    ],
+                    [
+                        26,
+                        "    port     = 22\n"
+                    ],
+                    [
+                        27,
+                        "    ip_range = \"0.0.0.0/0\"\n"
+                    ],
+                    [
+                        28,
+                        "  }\n"
+                    ],
+                    [
+                        29,
+                        "\n"
+                    ],
+                    [
+                        30,
+                        "  inbound_rule {\n"
+                    ],
+                    [
+                        31,
+                        "    action   = \"accept\"\n"
+                    ],
+                    [
+                        32,
+                        "    protocol = \"TCP\"\n"
+                    ],
+                    [
+                        33,
+                        "    port     = 443\n"
+                    ],
+                    [
+                        34,
+                        "  }\n"
+                    ],
+                    [
+                        35,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/vanita/cloud-security-scanner/terraform/mixed/main.tf",
+                "repo_file_path": "/terraform/mixed/main.tf",
+                "file_line_range": [
+                    18,
+                    35
+                ],
+                "resource": "scaleway_instance_security_group.mixed",
+                "evaluations": null,
+                "check_class": "ScalewayPublicSSH",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/vanita/cloud-security-scanner/terraform/mixed/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.3.30"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

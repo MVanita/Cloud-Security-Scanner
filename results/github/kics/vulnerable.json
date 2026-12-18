@@ -1,0 +1,81 @@
+{
+	"kics_version": "v2.2.0",
+	"files_scanned": 1,
+	"lines_scanned": 29,
+	"files_parsed": 1,
+	"lines_parsed": 29,
+	"lines_ignored": 0,
+	"files_failed_to_scan": 0,
+	"queries_total": 2,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 2,
+		"INFO": 0,
+		"LOW": 0,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 2,
+	"total_bom_resources": 0,
+	"start": "2026-10-28T11:06:32.442696109Z",
+	"end": "2026-10-28T11:06:32.535356527Z",
+	"paths": [
+		"/workspace/terraform/vulnerable",
+		"/workspace/custom_queries"
+	],
+	"queries": [
+		{
+			"query_name": "Scaleway Permissive Inbound Default Policy",
+			"query_id": "b85e9c31-74a2-4f60-9d28-6c13e7a04251",
+			"query_url": "https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/instance_security_group",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cloud_provider": "SCALEWAY",
+			"category": "Networking and Firewall",
+			"experimental": false,
+			"description": "The default inbound policy should drop traffic that is not explicitly allowed.",
+			"description_id": "Undefined",
+			"files": [
+				{
+					"file_name": "../../workspace/terraform/vulnerable/main.tf",
+					"similarity_id": "f61694851b56fe627c1995811cd28973f01fced713db2050ede387c14cb8d228",
+					"line": 19,
+					"issue_type": "IncorrectValue",
+					"search_key": "scaleway_instance_security_group[vulnerable].inbound_default_policy",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "Inbound default policy should be drop",
+					"actual_value": "Inbound default policy is accept"
+				}
+			]
+		},
+		{
+			"query_name": "Scaleway SSH Port Exposed to Internet",
+			"query_id": "a74d9f2c-6b12-4a31-8f27-3e5d91c0ab64",
+			"query_url": "https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/instance_security_group",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cloud_provider": "SCALEWAY",
+			"category": "Networking and Firewall",
+			"experimental": false,
+			"description": "SSH access on TCP port 22 should not be exposed to all IPv4 addresses.",
+			"description_id": "Undefined",
+			"files": [
+				{
+					"file_name": "../../workspace/terraform/vulnerable/main.tf",
+					"similarity_id": "7bdce5981a5c2d211a298e5fa4f5245444b496c01d4d59aa0cf8e94d75660531",
+					"line": 22,
+					"issue_type": "IncorrectValue",
+					"search_key": "scaleway_instance_security_group[vulnerable].inbound_rule",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "SSH (TCP/22) should not be accessible from the entire Internet",
+					"actual_value": "SSH (TCP/22) is accessible from 0.0.0.0/0"
+				}
+			]
+		}
+	]
+}

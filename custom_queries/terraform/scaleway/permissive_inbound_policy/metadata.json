@@ -1,0 +1,10 @@
+{
+  "id": "b85e9c31-74a2-4f60-9d28-6c13e7a04251",
+  "queryName": "Scaleway Permissive Inbound Default Policy",
+  "severity": "HIGH",
+  "category": "Networking and Firewall",
+  "descriptionText": "The default inbound policy should drop traffic that is not explicitly allowed.",
+  "descriptionUrl": "https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/instance_security_group",
+  "platform": "Terraform",
+  "cloudProvider": "Scaleway"
+}

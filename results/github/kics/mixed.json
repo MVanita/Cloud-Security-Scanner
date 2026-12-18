@@ -1,0 +1,56 @@
+{
+	"kics_version": "v2.2.0",
+	"files_scanned": 1,
+	"lines_scanned": 36,
+	"files_parsed": 1,
+	"lines_parsed": 36,
+	"lines_ignored": 0,
+	"files_failed_to_scan": 0,
+	"queries_total": 2,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 1,
+		"INFO": 0,
+		"LOW": 0,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 1,
+	"total_bom_resources": 0,
+	"start": "2026-10-28T11:06:33.414551273Z",
+	"end": "2026-10-28T11:06:33.517872659Z",
+	"paths": [
+		"/workspace/terraform/mixed",
+		"/workspace/custom_queries"
+	],
+	"queries": [
+		{
+			"query_name": "Scaleway SSH Port Exposed to Internet",
+			"query_id": "a74d9f2c-6b12-4a31-8f27-3e5d91c0ab64",
+			"query_url": "https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/instance_security_group",
+			"severity": "HIGH",
+			"platform": "Terraform",
+			"cloud_provider": "SCALEWAY",
+			"category": "Networking and Firewall",
+			"experimental": false,
+			"description": "SSH access on TCP port 22 should not be exposed to all IPv4 addresses.",
+			"description_id": "Undefined",
+			"files": [
+				{
+					"file_name": "../../workspace/terraform/mixed/main.tf",
+					"similarity_id": "5423b507e5426b2f3160652c6a51744fc3d4bc6d5ea684785fcde7547dfdeb3a",
+					"line": 23,
+					"issue_type": "IncorrectValue",
+					"search_key": "scaleway_instance_security_group[mixed].inbound_rule",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "SSH (TCP/22) should not be accessible from the entire Internet",
+					"actual_value": "SSH (TCP/22) is accessible from 0.0.0.0/0"
+				}
+			]
+		}
+	]
+}

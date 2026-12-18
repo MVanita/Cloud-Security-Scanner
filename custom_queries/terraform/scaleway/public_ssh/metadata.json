@@ -1,0 +1,10 @@
+{
+  "id": "a74d9f2c-6b12-4a31-8f27-3e5d91c0ab64",
+  "queryName": "Scaleway SSH Port Exposed to Internet",
+  "severity": "HIGH",
+  "category": "Networking and Firewall",
+  "descriptionText": "SSH access on TCP port 22 should not be exposed to all IPv4 addresses.",
+  "descriptionUrl": "https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/instance_security_group",
+  "platform": "Terraform",
+  "cloudProvider": "Scaleway"
+}

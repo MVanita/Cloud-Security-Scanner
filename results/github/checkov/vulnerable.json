@@ -1,0 +1,189 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_SCL_2",
+                "bc_check_id": null,
+                "check_name": "Ensure Scaleway inbound default policy is restrictive",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        17,
+                        "resource \"scaleway_instance_security_group\" \"vulnerable\" {\n"
+                    ],
+                    [
+                        18,
+                        "  name                    = \"vulnerable-lab\"\n"
+                    ],
+                    [
+                        19,
+                        "  inbound_default_policy  = \"accept\"\n"
+                    ],
+                    [
+                        20,
+                        "  outbound_default_policy = \"accept\"\n"
+                    ],
+                    [
+                        21,
+                        "\n"
+                    ],
+                    [
+                        22,
+                        "  inbound_rule {\n"
+                    ],
+                    [
+                        23,
+                        "    action   = \"accept\"\n"
+                    ],
+                    [
+                        24,
+                        "    protocol = \"TCP\"\n"
+                    ],
+                    [
+                        25,
+                        "    port     = 22\n"
+                    ],
+                    [
+                        26,
+                        "    ip_range = \"0.0.0.0/0\"\n"
+                    ],
+                    [
+                        27,
+                        "  }\n"
+                    ],
+                    [
+                        28,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/vanita/cloud-security-scanner/terraform/vulnerable/main.tf",
+                "repo_file_path": "/terraform/vulnerable/main.tf",
+                "file_line_range": [
+                    17,
+                    28
+                ],
+                "resource": "scaleway_instance_security_group.vulnerable",
+                "evaluations": null,
+                "check_class": "ScalewayPermissiveInboundPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/vanita/cloud-security-scanner/terraform/vulnerable/main.tf"
+            },
+            {
+                "check_id": "CKV_SCL_1",
+                "bc_check_id": null,
+                "check_name": "Ensure Scaleway SSH is not exposed to the Internet",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        17,
+                        "resource \"scaleway_instance_security_group\" \"vulnerable\" {\n"
+                    ],
+                    [
+                        18,
+                        "  name                    = \"vulnerable-lab\"\n"
+                    ],
+                    [
+                        19,
+                        "  inbound_default_policy  = \"accept\"\n"
+                    ],
+                    [
+                        20,
+                        "  outbound_default_policy = \"accept\"\n"
+                    ],
+                    [
+                        21,
+                        "\n"
+                    ],
+                    [
+                        22,
+                        "  inbound_rule {\n"
+                    ],
+                    [
+                        23,
+                        "    action   = \"accept\"\n"
+                    ],
+                    [
+                        24,
+                        "    protocol = \"TCP\"\n"
+                    ],
+                    [
+                        25,
+                        "    port     = 22\n"
+                    ],
+                    [
+                        26,
+                        "    ip_range = \"0.0.0.0/0\"\n"
+                    ],
+                    [
+                        27,
+                        "  }\n"
+                    ],
+                    [
+                        28,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/vanita/cloud-security-scanner/terraform/vulnerable/main.tf",
+                "repo_file_path": "/terraform/vulnerable/main.tf",
+                "file_line_range": [
+                    17,
+                    28
+                ],
+                "resource": "scaleway_instance_security_group.vulnerable",
+                "evaluations": null,
+                "check_class": "ScalewayPublicSSH",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/vanita/cloud-security-scanner/terraform/vulnerable/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.3.30"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

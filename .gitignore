@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Secrets et variables locales
+.env
+.env.*
+*.tfvars
+*.tfvars.json
+
+# Rapports de développement : seuls les rapports sélectionnés sont publiés
+results/*
+!results/github/
+!results/github/**
+
+# Fichiers temporaires
+*.bak
+*.log

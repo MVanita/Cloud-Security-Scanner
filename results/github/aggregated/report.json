@@ -1,0 +1,149 @@
+{
+  "project": "Cloud Security Scanner",
+  "scope": "Deux contrôles personnalisés : SSH exposé et politique entrante par défaut permissive.",
+  "scenarios": {
+    "secure": {
+      "checkov": {
+        "status": "PASSED",
+        "rules": {
+          "CKV_SCL_1": "PASSED",
+          "CKV_SCL_2": "PASSED"
+        },
+        "raw_findings": 0
+      },
+      "kics": {
+        "status": "PASSED",
+        "rules": {
+          "SCL-SSH-001": "PASSED",
+          "SCL-POLICY-001": "PASSED"
+        },
+        "raw_findings": 0,
+        "queries_total": 2,
+        "queries_failed_to_execute": 0
+      },
+      "overall_status": "NO_FINDING_FOR_TESTED_RULES",
+      "unique_findings": [],
+      "errors": []
+    },
+    "vulnerable": {
+      "checkov": {
+        "status": "FAILED",
+        "rules": {
+          "CKV_SCL_1": "FAILED",
+          "CKV_SCL_2": "FAILED"
+        },
+        "raw_findings": 2
+      },
+      "kics": {
+        "status": "FAILED",
+        "rules": {
+          "SCL-SSH-001": "FAILED",
+          "SCL-POLICY-001": "FAILED"
+        },
+        "raw_findings": 2,
+        "queries_total": 2,
+        "queries_failed_to_execute": 0
+      },
+      "overall_status": "ISSUES_FOUND",
+      "unique_findings": [
+        {
+          "risk_id": "SCL-SSH-001",
+          "title": "SSH exposé à toutes les adresses IPv4",
+          "description": "TCP/22 est accessible depuis 0.0.0.0/0.",
+          "severity": "HIGH",
+          "resource": "vulnerable",
+          "sources": [
+            "Checkov",
+            "KICS"
+          ],
+          "locations": [
+            {
+              "file": "/main.tf",
+              "lines": [
+                17,
+                28
+              ]
+            },
+            {
+              "file": "../../workspace/terraform/vulnerable/main.tf",
+              "line": 22
+            }
+          ]
+        },
+        {
+          "risk_id": "SCL-POLICY-001",
+          "title": "Politique entrante permissive par défaut",
+          "description": "La politique entrante par défaut est accept.",
+          "severity": "HIGH",
+          "resource": "vulnerable",
+          "sources": [
+            "Checkov",
+            "KICS"
+          ],
+          "locations": [
+            {
+              "file": "/main.tf",
+              "lines": [
+                17,
+                28
+              ]
+            },
+            {
+              "file": "../../workspace/terraform/vulnerable/main.tf",
+              "line": 19
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "mixed": {
+      "checkov": {
+        "status": "FAILED",
+        "rules": {
+          "CKV_SCL_1": "FAILED",
+          "CKV_SCL_2": "PASSED"
+        },
+        "raw_findings": 1
+      },
+      "kics": {
+        "status": "FAILED",
+        "rules": {
+          "SCL-SSH-001": "FAILED",
+          "SCL-POLICY-001": "PASSED"
+        },
+        "raw_findings": 1,
+        "queries_total": 2,
+        "queries_failed_to_execute": 0
+      },
+      "overall_status": "ISSUES_FOUND",
+      "unique_findings": [
+        {
+          "risk_id": "SCL-SSH-001",
+          "title": "SSH exposé à toutes les adresses IPv4",
+          "description": "TCP/22 est accessible depuis 0.0.0.0/0.",
+          "severity": "HIGH",
+          "resource": "mixed",
+          "sources": [
+            "Checkov",
+            "KICS"
+          ],
+          "locations": [
+            {
+              "file": "/main.tf",
+              "lines": [
+                18,
+                35
+              ]
+            },
+            {
+              "file": "../../workspace/terraform/mixed/main.tf",
+              "line": 23
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  }
+}

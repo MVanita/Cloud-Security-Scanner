@@ -1,0 +1,4 @@
+scenario,checkov_status,checkov_detections,kics_status,kics_detections,unique_detections,overall_status,errors
+secure,PASSED,0,PASSED,0,0,NO_FINDING_FOR_TESTED_RULES,
+vulnerable,FAILED,2,FAILED,2,2,ISSUES_FOUND,
+mixed,FAILED,1,FAILED,1,1,ISSUES_FOUND,
